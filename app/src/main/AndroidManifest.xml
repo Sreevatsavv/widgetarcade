@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Widgetarcade">
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <receiver android:name=".tictactoe.WidgetTicTacToe"
+            android:exported="true"
+            android:label="Tic Tac Toe">  <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            <action android:name="ACTION_CLICK"/>
+            <action android:name="ACTION_RESET"/>
+        </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_tictactoe_info"/>
+        </receiver>
+
+        <receiver android:name=".game2048.Widget2048"
+            android:exported="true"
+            android:label="2048 Classic"> <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            <action android:name="ACTION_MOVE_UP"/>
+            <action android:name="ACTION_MOVE_DOWN"/>
+            <action android:name="ACTION_MOVE_LEFT"/>
+            <action android:name="ACTION_MOVE_RIGHT"/>
+            <action android:name="ACTION_RESET"/>
+        </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_2048_info"/>
+        </receiver>
+
+        <receiver android:name=".whackamole.WidgetWhackAMole"
+            android:exported="true"
+            android:label="Whack-A-Mole"> <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            <action android:name="ACTION_WHACK"/>
+            <action android:name="ACTION_RESET"/>
+        </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_whackamole_info"/>
+        </receiver>
+
+        <receiver android:name=".slidingpuzzle.WidgetSliding"
+            android:exported="true"
+            android:label="Sliding Puzzle"> <intent-filter>
+            <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            <action android:name="ACTION_CLICK_TILE"/>
+            <action android:name="ACTION_RESET_PUZZLE"/>
+            <action android:name="ACTION_AUTO_RESET"/>
+        </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/widget_sliding_info"/>
+        </receiver>
+    </application>
+
+</manifest>
